@@ -501,7 +501,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, observerOptions);
 
-// Observe elements for animation on scroll
+// Observe elements for animation on scrol
 document.addEventListener('DOMContentLoaded', () => {
   const animatedElements = document.querySelectorAll('.category, .item, .contact-card');
   animatedElements.forEach(el => {
