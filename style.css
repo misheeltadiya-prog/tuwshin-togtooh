@@ -1,0 +1,444 @@
+/* Ерөнхий тохиргоо */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+header {
+  background: #2c3e50;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 48px;
+}
+
+header p {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+nav {
+  background: #34495e;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #f39c12;
+}
+
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#home {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x800') center/cover;
+  color: white;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#home h1 {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+#home p {
+  font-size: 24px;
+}
+
+#menu h1, #about h1, #contact h1 {
+  font-size: 40px;
+  margin-bottom: 40px;
+  color: #2c3e50;
+}
+
+.category h2 {
+  background: #2c3e50;
+  color: white;
+  padding: 15px 50px;
+  border-radius: 10px;
+  display: inline-block;
+  margin: 30px 0 20px;
+  font-size: 28px;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.item {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  width: 300px;
+  box-shadow: 6px 6px 20px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease;
+  text-align: left;
+}
+
+.item:hover {
+  transform: scale(1.03)
+}
+
+.item h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #2c3e50;
+}
+
+.item p {
+  margin: 10px 0;
+  color: #555;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e74c3c;
+  text-align: right;
+  margin-top: 15px;
+}
+
+#loading {
+  font-size: 20px;
+  color: #7f8c8d;
+  margin: 40px 0;
+}
+
+footer {
+  background: #2c3e50;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  margin-top: 50px;
+  font-size: 16px;
+}
+/* Нэвтрэх modal */
+#login-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.modal-content button {
+  padding: 12px 30px;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.modal-content button:hover {
+  background: #34495e;
+}
+
+#error-msg {
+  color: #e74c3c;
+  margin: 15px 0 0;
+  font-weight: bold;
+}
+
+#auth-section {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+}
+
+#login-btn {
+  background: #f39c12;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#user-greeting {
+  display: none;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#logout-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 15px;
+  font-size: 16px;
+}
+/* Сагсны хэсэг */
+#cart-section {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 1000;
+  min-width: 300px;
+  display: none; /* Анх нуугдсан */
+}
+
+#cart-section h3 {
+  margin: 0 0 10px;
+  color: #2c3e50;
+  text-align: center;
+}
+
+#cart-items {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.cart-item button {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#cart-total {
+  font-weight: bold;
+  text-align: right;
+  font-size: 18px;
+  color: #e74c3c;
+  margin: 10px 0;
+}
+
+#checkout-btn {
+  width: 100%;
+  padding: 12px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#checkout-btn:hover {
+  background: #219a52;
+}
+
+/* Төлбөрийн modal */
+#checkout-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.checkout-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 500px;
+  max-width: 90%;
+}
+
+.checkout-content h2 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.checkout-content input, .checkout-content textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+#order-summary {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+#final-total {
+  font-size: 20px;
+  font-weight: bold;
+  color: #e74c3c;
+  text-align: right;
+}
+
+#submit-order {
+  width: 100%;
+  padding: 15px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#submit-order:hover {
+  background: #219a52;
+}
+
+/* Хоолны карт дээрх товч */
+.add-to-cart-btn {
+  background: #f39c12;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.add-to-cart-btn:hover {
+  background: #e67e22;
+}
+/* Төлбөрийн QR modal */
+#qpay-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+
+.qpay-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 90%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.qpay-content h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+#qpay-qr {
+  width: 300px;
+  height: 300px;
+  margin: 20px auto;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #666;
+}
+
+#qpay-amount {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e74c3c;
+  margin: 20px 0;
+}
+
+#simulate-payment {
+  padding: 12px 30px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#simulate-payment:hover {
+  background: #219a52;
+}
+
+.qpay-content p {
+  margin: 15px 0;
+  color: #555;
+}

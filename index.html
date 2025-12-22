@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Монгол Ресторан</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Монгол Ресторан</h1>
+    <p>Амттай монгол хоол, тав тухтай орчин</p>
+
+    <!-- Нэвтрэх / Гарах хэсэг -->
+    <div id="auth-section">
+      <button id="login-btn">Нэвтрэх</button>
+    </div>
+    <div id="user-greeting">
+      Тавтай морил, <span id="username-display"></span>!
+      <button id="logout-btn">Гарах</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#home">Нүүр</a>
+    <a href="#menu">Меню</a>
+    <a href="#about">Бидний тухай</a>
+    <a href="#contact">Холбоо барих</a>
+  </nav>
+
+  <section id="home">
+    <h1>Тавтай морилно уу!</h1>
+    <p>Манай ресторанд өдөр бүр шинэхэн, амттай хоолоор үйлчилнэ.</p>
+  </section>
+
+  <section id="menu">
+    <h1>Бидний Меню</h1>
+    <div id="loading">Меню ачаалж байна...</div>
+    <div id="menu-container">
+      <p style="color: #7f8c8d; font-size: 18px;">
+        Меню үзэхийн тулд баруун дээд буланд байгаа <strong>Нэвтрэх</strong> товчийг дарж нэвтрэнэ үү.
+      </p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h1>eniig unsh ats mne</h1>
+    <p>manai resaton ni 2025n onii ene sard dongj barigdiaa shaasn baidgimaa tgeed odoo aiimr shan=ana gdgte aiimr itgelte bgashvvv </p>
+  </section>
+
+  <section id="contact">
+    <h1>ciheldej vhsen jingeriin gulug mni chinii bugs 3n zuraastai bizde</h1>
+    <p>Утас: +976 9911-2233</p>
+    <p>Email: tsedimisheeltrestaurant.mn</p>
+    <p>Хаяг: ulaanbaatar hot chingeltei dvvreg indra cyber institude</p>
+  </section>
+
+  <footer>
+    &copy; 2025 Монгол Ресторан. Бүх эрх хуулиар хамгаалагдсан.
+  </footer>
+
+  <!-- Нэвтрэх Modal -->
+  <div id="login-modal">
+    <div class="modal-content">
+      <h2>Нэвтрэх</h2>
+      <input type="text" id="username" placeholder="Хэрэглэгчийн нэр" required>
+      <input type="password" id="password" placeholder="Нууц үг" required>
+      <p id="error-msg"></p>
+      <button id="submit-login">Нэвтрэх</button>
+    </div>
+  </div>  <!-------- Сагсны хэсэг -->
+  <div id="cart-section">
+    <h3>Таны сагс</h3>
+    <div id="cart-items"></div>
+    <div id="cart-total">Нийт: 0 ₮</div>
+    <button id="checkout-btn">Төлбөр төлөх</button>
+  </div>
+
+  <!-- Төлбөрийн modal -->
+  <div id="checkout-modal">
+    <div class="checkout-content">
+      <h2>Захиалга баталгаажуулах</h2>
+      <div id="order-summary">
+        <div id="checkout-items"></div>
+        <div id="final-total">Нийт дүн: 0 ₮</div>
+      </div>
+      <input type="text" id="customer-name" placeholder="Таны нэр" required>
+      <input type="tel" id="customer-phone" placeholder="Утасны дугаар" required>
+      <textarea id="customer-address" placeholder="Хүргэлтийн хаяг" rows="3" required></textarea>
+      <button id="submit-order">Захиалга өгөх</button>
+    </div>
+  </div>
+    <!-- QPay төлбөрийн modal -->
+  <div id="qpay-modal">
+    <div class="qpay-content">
+      <h2>QPay-ээр төлбөр төлөх</h2>
+      <p>Доорх QR кодыг утасныхаа банкны апп-аар (Хаан Банк, Голомт, ТДБ гэх мэт) уншуулаад төлнө үү.</p>
+      <div id="qpay-qr">QR КОД ЭНД ХАРАГДАНА<br></div>
+      <div id="qpay-amount">Нийт дүн: 0 ₮</div>
+      <p><strong>Төлбөр төлсөн бол доорх товчийг дарж баталгаажуулна уу (симуляци)</strong></p>
+      <button id="simulate-payment">Төлбөр төлөгдсөн</button>
+    </div>
+  </div>
+
+
+  <script src="js.js"></script>
+</body>
+</html>
